@@ -19,10 +19,18 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build APK
-        run: gradle assembleDebug
+      - name: Find project and build
+        run: |
+          if [ -f TinyFX.zip ]; then unzip -oq TinyFX.zip -d unpacked; SEARCH=unpacked; else SEARCH=.; fi
+          FILE=$(find "$SEARCH" -name settings.gradle | head -n 1)
+          if [ -z "$FILE" ]; then
+            echo "settings.gradle not found. Files in the repository:"
+            find . -type f -not -path './.git/*'
+            exit 1
+          fi
+          gradle -p "$(dirname "$FILE")" assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: TinyFX-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: '**/app/build/outputs/apk/debug/app-debug.apk'
