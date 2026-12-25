@@ -21,7 +21,7 @@ jobs:
 
       - name: Find project and build
         run: |
-          if [ -f TinyFX.zip ]; then unzip -oq TinyFX.zip -d unpacked; SEARCH=unpacked; else SEARCH=.; fi
+          if [ -f TinyFX(1).zip ]; then unzip -oq TinyFX(1).zip -d unpacked; SEARCH=unpacked; else SEARCH=.; fi
           FILE=$(find "$SEARCH" -name settings.gradle | head -n 1)
           if [ -z "$FILE" ]; then
             echo "settings.gradle not found. Files in the repository:"
